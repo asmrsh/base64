@@ -2,6 +2,18 @@
 # The reference toolchain and upstream commits are recorded in README.md and Cargo.lock.
 # SPDX-FileCopyrightText: 2026 LIghtJUNction (assembly adaptation)
 # Load one encoded byte, then check its decoder entry for the invalid sentinel.
+.macro gas_rust_section symbol, align=4, section=.text
+    .section \section\().\symbol,"ax",@progbits
+    .ifnc \align,none
+        .p2align \align
+    .endif
+    .type \symbol,@function
+.endm
+
+.macro gas_rust_size symbol, end
+    .size \symbol, \end-\symbol
+.endm
+
 .macro b64_load_digit address, word, value, invalid
     movzbl \address, %ecx
     movzbl 67(%rcx,%r12), \word
@@ -897,9 +909,7 @@ base64_encode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     .size	base64_encode, .Lfunc_end1-base64_encode
     .cfi_endproc
 
-    .section	.text.unlikely._RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt,"ax",@progbits
-    .p2align	4
-    .type	_RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt,@function
+    gas_rust_section _RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt, 4, .text.unlikely
 .Lrust_panicking_panic_fmt:
 _RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt:
     .cfi_startproc
@@ -911,12 +921,10 @@ _RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt:
     ud2
 .Ltmp0:
 .Lfunc_end2:
-    .size	_RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt, .Lfunc_end2-_RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt
+    gas_rust_size _RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt, .Lfunc_end2
     .cfi_endproc
 
-    .section	.text.unlikely._RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail,"ax",@progbits
-    .p2align	4
-    .type	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail,@function
+    gas_rust_section _RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail, 4, .text.unlikely
 .Lrust_index_slice_index_fail:
 _RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail:
     .cfi_startproc
@@ -929,11 +937,10 @@ _RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail:
     callq	.Lrust_panicking_panic_fmt
 .Ltmp2:
 .Lfunc_end3:
-    .size	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail, .Lfunc_end3-_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
+    gas_rust_size _RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail, .Lfunc_end3
     .cfi_endproc
 
-    .section	.text.unlikely._RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check,"ax",@progbits
-    .type	_RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check,@function
+    gas_rust_section _RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check, none, .text.unlikely
 .Lrust_panicking_panic_bounds_check:
 _RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check:
     .cfi_startproc
@@ -946,7 +953,9 @@ _RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check:
     callq	.Lrust_panicking_panic_fmt
 .Ltmp4:
 .Lfunc_end4:
-    .size	_RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check, .Lfunc_end4-_RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check
+    gas_rust_size _RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check, .Lfunc_end4
+.purgem gas_rust_section
+.purgem gas_rust_size
     .cfi_endproc
 
     .type	.Lanon.a8a8874279fb80266e3c531b7a8b0447.3,@object
