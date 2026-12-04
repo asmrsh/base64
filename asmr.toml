@@ -17,4 +17,8 @@ repository = "https://github.com/asmrsh/base64"
 [reuse]
 code_fingerprints = true
 split_local_sections = true
+split_unwind_frames = true
+bundle = true
+bundle_member_counts = true
+bundle_objects = [["base64_encode"], ["base64_decode"]]
 constant_prefixes = ["BASE64_"]
