@@ -1,0 +1,22 @@
+[package]
+name = "base64-reference"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "reference/lib.rs"
+crate-type = ["cdylib"]
+
+[[bin]]
+name = "verify-base64"
+path = "reference/verify.rs"
+
+[dependencies]
+base64 = { git = "https://github.com/marshallpierce/rust-base64.git", rev = "0695a61d83f568f4892ac3036001925a9b5c375b", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"

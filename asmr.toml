@@ -1,0 +1,15 @@
+[package]
+name = "base64"
+version = "0.1.0"
+kind = "lib"
+arch = ["x86_64"]
+os = ["linux"]
+abi = "sysv"
+assembler = "gas"
+symbol_prefix = "base64_"
+description = "RFC 4648 standard alphabet and padding"
+license = "MIT OR Apache-2.0"
+
+repository = "https://github.com/asmrsh/base64"
+
+[dependencies]
