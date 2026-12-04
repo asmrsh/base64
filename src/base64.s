@@ -2,6 +2,24 @@
 # The reference toolchain and upstream commits are recorded in README.md and Cargo.lock.
 # SPDX-FileCopyrightText: 2026 LIghtJUNction (assembly adaptation)
 # Load one encoded byte, then check its decoder entry for the invalid sentinel.
+.macro gas_cfi_push cfa:req, regs:vararg
+    .set .Lgas_cfa\@, \cfa
+    .irp reg, \regs
+        pushq %\reg
+        .cfi_def_cfa_offset .Lgas_cfa\@
+        .set .Lgas_cfa\@, .Lgas_cfa\@+8
+    .endr
+.endm
+
+.macro gas_cfi_pop cfa:req, regs:vararg
+    .set .Lgas_cfa\@, \cfa
+    .irp reg, \regs
+        popq %\reg
+        .cfi_def_cfa_offset .Lgas_cfa\@
+        .set .Lgas_cfa\@, .Lgas_cfa\@-8
+    .endr
+.endm
+
 .macro gas_rust_section symbol, align=4, section=.text
     .section \section\().\symbol,"ax",@progbits
     .ifnc \align,none
@@ -28,18 +46,7 @@
     gas_rust_section base64_decode
 base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi, rdi, r8, r9, r10, r11, xmm0-xmm15 | ret: rax
     .cfi_startproc
-    pushq	%rbp
-    .cfi_def_cfa_offset 16
-    pushq	%r15
-    .cfi_def_cfa_offset 24
-    pushq	%r14
-    .cfi_def_cfa_offset 32
-    pushq	%r13
-    .cfi_def_cfa_offset 40
-    pushq	%r12
-    .cfi_def_cfa_offset 48
-    pushq	%rbx
-    .cfi_def_cfa_offset 56
+    gas_cfi_push 16, rbp, r15, r14, r13, r12, rbx
     subq	$56, %rsp
     .cfi_def_cfa_offset 112
     .cfi_offset %rbx, -56
@@ -80,18 +87,7 @@ base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
 .LBB0_7:
     addq	$56, %rsp
     .cfi_def_cfa_offset 56
-    popq	%rbx
-    .cfi_def_cfa_offset 48
-    popq	%r12
-    .cfi_def_cfa_offset 40
-    popq	%r13
-    .cfi_def_cfa_offset 32
-    popq	%r14
-    .cfi_def_cfa_offset 24
-    popq	%r15
-    .cfi_def_cfa_offset 16
-    popq	%rbp
-    .cfi_def_cfa_offset 8
+    gas_cfi_pop 48, rbx, r12, r13, r14, r15, rbp
     retq
 .LBB0_8:
     .cfi_def_cfa_offset 112
@@ -523,16 +519,7 @@ base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     gas_rust_section base64_encode
 base64_encode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi, rdi, r8, r9, r10, r11, xmm0-xmm15 | ret: rax
     .cfi_startproc
-    pushq	%rbp
-    .cfi_def_cfa_offset 16
-    pushq	%r15
-    .cfi_def_cfa_offset 24
-    pushq	%r14
-    .cfi_def_cfa_offset 32
-    pushq	%r12
-    .cfi_def_cfa_offset 40
-    pushq	%rbx
-    .cfi_def_cfa_offset 48
+    gas_cfi_push 16, rbp, r15, r14, r12, rbx
     .cfi_offset %rbx, -48
     .cfi_offset %r12, -40
     .cfi_offset %r14, -32
@@ -857,16 +844,9 @@ base64_encode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
 .LBB1_27:
     movq	%rdx, %rax
 .LBB1_28:
-    popq	%rbx
-    .cfi_def_cfa_offset 40
-    popq	%r12
-    .cfi_def_cfa_offset 32
-    popq	%r14
-    .cfi_def_cfa_offset 24
-    popq	%r15
-    .cfi_def_cfa_offset 16
-    popq	%rbp
-    .cfi_def_cfa_offset 8
+    gas_cfi_pop 40, rbx, r12, r14, r15, rbp
+.purgem gas_cfi_push
+.purgem gas_cfi_pop
     retq
 .LBB1_29:
     .cfi_def_cfa_offset 48
