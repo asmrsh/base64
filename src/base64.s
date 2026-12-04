@@ -25,9 +25,7 @@
     .file	"base64_reference.c0d12b35266c3a10-cgu.0"
 .globl base64_decode, base64_encode
 
-    .section	.text.base64_decode,"ax",@progbits
-    .p2align	4
-    .type	base64_decode,@function
+    gas_rust_section base64_decode
 base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi, rdi, r8, r9, r10, r11, xmm0-xmm15 | ret: rax
     .cfi_startproc
     pushq	%rbp
@@ -519,12 +517,10 @@ base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     movl	$4, %esi
     callq	.Lrust_panicking_panic_bounds_check
 .Lfunc_end0:
-    .size	base64_decode, .Lfunc_end0-base64_decode
+    gas_rust_size base64_decode, .Lfunc_end0
     .cfi_endproc
 
-    .section	.text.base64_encode,"ax",@progbits
-    .p2align	4
-    .type	base64_encode,@function
+    gas_rust_section base64_encode
 base64_encode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi, rdi, r8, r9, r10, r11, xmm0-xmm15 | ret: rax
     .cfi_startproc
     pushq	%rbp
@@ -906,7 +902,7 @@ base64_encode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     movq	%rdx, %rsi
     callq	.Lrust_panicking_panic_bounds_check
 .Lfunc_end1:
-    .size	base64_encode, .Lfunc_end1-base64_encode
+    gas_rust_size base64_encode, .Lfunc_end1
     .cfi_endproc
 
     gas_rust_section _RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt, 4, .text.unlikely
