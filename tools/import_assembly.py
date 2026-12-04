@@ -1,4 +1,5 @@
-"""Translate freestanding LLVM assembly for GNU as."""
+"""Translate LLVM assembly and apply verified GAS decoder macros."""
+import os
 import pathlib
 import re
 import subprocess
@@ -66,7 +67,17 @@ def main() -> None:
         "# The reference toolchain and upstream commits are recorded in README.md and Cargo.lock.\n"
         "# SPDX-FileCopyrightText: 2026 LIghtJUNction (assembly adaptation)\n"
     )
-    pathlib.Path(destination).write_text(header + source)
+    header += pathlib.Path("tools/base64-decode.inc.in").read_text() + "\n"
+    destination = pathlib.Path(destination)
+    with tempfile.TemporaryDirectory(prefix=".import-", dir=destination.parent) as directory:
+        candidate = pathlib.Path(directory) / destination.name
+        candidate.write_text(header + source)
+        subprocess.run(
+            [os.environ.get("GAS_MACRO", "gas-macro"), "apply", candidate,
+             "--local", "--comments", "--net-positive", "--only-rule", "b64_load_digit"],
+            check=True,
+        )
+        candidate.replace(destination)
 
 
 if __name__ == "__main__":

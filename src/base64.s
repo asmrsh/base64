@@ -1,6 +1,14 @@
 # Generated from reference/ with tools/export.sh.
 # The reference toolchain and upstream commits are recorded in README.md and Cargo.lock.
 # SPDX-FileCopyrightText: 2026 LIghtJUNction (assembly adaptation)
+# Load one encoded byte, then check its decoder entry for the invalid sentinel.
+.macro b64_load_digit address, word, value, invalid
+    movzbl \address, %ecx
+    movzbl 67(%rcx,%r12), \word
+    cmpq $255, \value
+    je \invalid
+.endm
+
     .att_syntax
     .file	"base64_reference.c0d12b35266c3a10-cgu.0"
     .section	.text.base64_decode,"ax",@progbits
@@ -102,35 +110,14 @@ base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     movq	$-2, %rax
     cmpq	$255, %r10
     je	.LBB0_7
-    movzbl	1(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %ebx
-    cmpq	$255, %rbx
-    je	.LBB0_7
-    movzbl	2(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %r11d
-    cmpq	$255, %r11
-    je	.LBB0_7
-    movzbl	3(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %ebp
-    cmpq	$255, %rbp
-    je	.LBB0_7
-    movzbl	4(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %edx
-    cmpq	$255, %rdx
-    je	.LBB0_7
+    b64_load_digit "1(%rdi,%r13)", %ebx, %rbx, .LBB0_7
+    b64_load_digit "2(%rdi,%r13)", %r11d, %r11, .LBB0_7
+    b64_load_digit "3(%rdi,%r13)", %ebp, %rbp, .LBB0_7
+    b64_load_digit "4(%rdi,%r13)", %edx, %rdx, .LBB0_7
     movq	%r15, 48(%rsp)
-    movzbl	5(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %r15d
-    cmpq	$255, %r15
-    je	.LBB0_7
-    movzbl	6(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %esi
-    cmpq	$255, %rsi
-    je	.LBB0_7
-    movzbl	7(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %ecx
-    cmpq	$255, %rcx
-    je	.LBB0_7
+    b64_load_digit "5(%rdi,%r13)", %r15d, %r15, .LBB0_7
+    b64_load_digit "6(%rdi,%r13)", %esi, %rsi, .LBB0_7
+    b64_load_digit "7(%rdi,%r13)", %ecx, %rcx, .LBB0_7
     shlq	$58, %r10
     shlq	$52, %rbx
     orq	%r10, %rbx
@@ -152,38 +139,14 @@ base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     movl	%ecx, (%rdx,%rsi)
     shrq	$32, %rcx
     movw	%cx, 4(%rdx,%rsi)
-    movzbl	8(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %ebp
-    cmpq	$255, %rbp
-    je	.LBB0_7
-    movzbl	9(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %r10d
-    cmpq	$255, %r10
-    je	.LBB0_7
-    movzbl	10(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %r11d
-    cmpq	$255, %r11
-    je	.LBB0_7
-    movzbl	11(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %ebx
-    cmpq	$255, %rbx
-    je	.LBB0_7
-    movzbl	12(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %edx
-    cmpq	$255, %rdx
-    je	.LBB0_7
-    movzbl	13(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %r15d
-    cmpq	$255, %r15
-    je	.LBB0_7
-    movzbl	14(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %esi
-    cmpq	$255, %rsi
-    je	.LBB0_7
-    movzbl	15(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %ecx
-    cmpq	$255, %rcx
-    je	.LBB0_7
+    b64_load_digit "8(%rdi,%r13)", %ebp, %rbp, .LBB0_7
+    b64_load_digit "9(%rdi,%r13)", %r10d, %r10, .LBB0_7
+    b64_load_digit "10(%rdi,%r13)", %r11d, %r11, .LBB0_7
+    b64_load_digit "11(%rdi,%r13)", %ebx, %rbx, .LBB0_7
+    b64_load_digit "12(%rdi,%r13)", %edx, %rdx, .LBB0_7
+    b64_load_digit "13(%rdi,%r13)", %r15d, %r15, .LBB0_7
+    b64_load_digit "14(%rdi,%r13)", %esi, %rsi, .LBB0_7
+    b64_load_digit "15(%rdi,%r13)", %ecx, %rcx, .LBB0_7
     shlq	$58, %rbp
     shlq	$52, %r10
     orq	%rbp, %r10
@@ -205,38 +168,14 @@ base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     movl	%ecx, 6(%rdx,%rsi)
     shrq	$32, %rcx
     movw	%cx, 10(%rdx,%rsi)
-    movzbl	16(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %ebp
-    cmpq	$255, %rbp
-    je	.LBB0_7
-    movzbl	17(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %r10d
-    cmpq	$255, %r10
-    je	.LBB0_7
-    movzbl	18(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %r11d
-    cmpq	$255, %r11
-    je	.LBB0_7
-    movzbl	19(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %ebx
-    cmpq	$255, %rbx
-    je	.LBB0_7
-    movzbl	20(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %edx
-    cmpq	$255, %rdx
-    je	.LBB0_7
-    movzbl	21(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %r15d
-    cmpq	$255, %r15
-    je	.LBB0_7
-    movzbl	22(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %esi
-    cmpq	$255, %rsi
-    je	.LBB0_7
-    movzbl	23(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %ecx
-    cmpq	$255, %rcx
-    je	.LBB0_7
+    b64_load_digit "16(%rdi,%r13)", %ebp, %rbp, .LBB0_7
+    b64_load_digit "17(%rdi,%r13)", %r10d, %r10, .LBB0_7
+    b64_load_digit "18(%rdi,%r13)", %r11d, %r11, .LBB0_7
+    b64_load_digit "19(%rdi,%r13)", %ebx, %rbx, .LBB0_7
+    b64_load_digit "20(%rdi,%r13)", %edx, %rdx, .LBB0_7
+    b64_load_digit "21(%rdi,%r13)", %r15d, %r15, .LBB0_7
+    b64_load_digit "22(%rdi,%r13)", %esi, %rsi, .LBB0_7
+    b64_load_digit "23(%rdi,%r13)", %ecx, %rcx, .LBB0_7
     shlq	$58, %rbp
     shlq	$52, %r10
     orq	%rbp, %r10
@@ -258,38 +197,14 @@ base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     movl	%ecx, 12(%rdx,%rsi)
     shrq	$32, %rcx
     movw	%cx, 16(%rdx,%rsi)
-    movzbl	24(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %r10d
-    cmpq	$255, %r10
-    je	.LBB0_7
-    movzbl	25(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %ebp
-    cmpq	$255, %rbp
-    je	.LBB0_7
-    movzbl	26(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %r11d
-    cmpq	$255, %r11
-    je	.LBB0_7
-    movzbl	27(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %ebx
-    cmpq	$255, %rbx
-    je	.LBB0_7
-    movzbl	28(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %edx
-    cmpq	$255, %rdx
-    je	.LBB0_7
-    movzbl	29(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %r15d
-    cmpq	$255, %r15
-    je	.LBB0_7
-    movzbl	30(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %esi
-    cmpq	$255, %rsi
-    je	.LBB0_7
-    movzbl	31(%rdi,%r13), %ecx
-    movzbl	67(%rcx,%r12), %ecx
-    cmpq	$255, %rcx
-    je	.LBB0_7
+    b64_load_digit "24(%rdi,%r13)", %r10d, %r10, .LBB0_7
+    b64_load_digit "25(%rdi,%r13)", %ebp, %rbp, .LBB0_7
+    b64_load_digit "26(%rdi,%r13)", %r11d, %r11, .LBB0_7
+    b64_load_digit "27(%rdi,%r13)", %ebx, %rbx, .LBB0_7
+    b64_load_digit "28(%rdi,%r13)", %edx, %rdx, .LBB0_7
+    b64_load_digit "29(%rdi,%r13)", %r15d, %r15, .LBB0_7
+    b64_load_digit "30(%rdi,%r13)", %esi, %rsi, .LBB0_7
+    b64_load_digit "31(%rdi,%r13)", %ecx, %rcx, .LBB0_7
     addq	$32, %r13
     shlq	$58, %r10
     shlq	$52, %rbp

@@ -1,0 +1,7 @@
+# Load one encoded byte, then check its decoder entry for the invalid sentinel.
+.macro b64_load_digit address, word, value, invalid
+    movzbl \address, %ecx
+    movzbl 67(%rcx,%r12), \word
+    cmpq $255, \value
+    je \invalid
+.endm
