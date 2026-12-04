@@ -1,4 +1,4 @@
-"""Translate LLVM assembly and apply verified GAS decoder macros."""
+"""Translate LLVM assembly and apply verified GAS codec macros."""
 import os
 import pathlib
 import re
@@ -67,7 +67,7 @@ def main() -> None:
         "# The reference toolchain and upstream commits are recorded in README.md and Cargo.lock.\n"
         "# SPDX-FileCopyrightText: 2026 LIghtJUNction (assembly adaptation)\n"
     )
-    header += pathlib.Path("tools/base64-decode.inc.in").read_text() + "\n"
+    header += pathlib.Path("tools/base64-kernel.inc.in").read_text() + "\n"
     destination = pathlib.Path(destination)
     with tempfile.TemporaryDirectory(prefix=".import-", dir=destination.parent) as directory:
         candidate = pathlib.Path(directory) / destination.name
@@ -75,7 +75,7 @@ def main() -> None:
         command = [os.environ.get("GAS_MACRO", "gas-macro"), "apply", candidate, "--net-positive"]
         subprocess.run([*command, "--globals", "--only-rule", "globl_list"], check=True)
         subprocess.run(
-            [*command, "--local", "--comments", "--only-rule", "b64_load_digit"],
+            [*command, "--local", "--comments", "--only-rule", "b64_load_digit", "--only-rule", "b64_encode6"],
             check=True,
         )
         subprocess.run([*command, "--rust-call-aliases", "--only-rule", "rust_call_aliases"], check=True)

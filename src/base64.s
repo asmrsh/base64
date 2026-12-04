@@ -39,6 +39,51 @@
     je \invalid
 .endm
 
+# Encode six input bytes into eight output bytes with the alphabet in %r10.
+# The word load reads eight bytes. The caller checks the input and output bounds.
+.macro b64_encode6 input, out0, out1, out2, out3, out4, out5, out6, out7
+    movq \input, %r14
+    bswapq %r14
+    movq %r14, %r15
+    shrq $58, %r15
+    movzbl 3(%r15,%r10), %ebp
+    movb %bpl, \out0
+    movq %r14, %r15
+    shrq $52, %r15
+    andl $63, %r15d
+    movzbl 3(%r15,%r10), %ebp
+    movb %bpl, \out1
+    movq %r14, %r15
+    shrq $46, %r15
+    andl $63, %r15d
+    movzbl 3(%r15,%r10), %ebp
+    movb %bpl, \out2
+    movq %r14, %r15
+    shrq $40, %r15
+    andl $63, %r15d
+    movzbl 3(%r15,%r10), %ebp
+    movb %bpl, \out3
+    movq %r14, %r15
+    shrq $34, %r15
+    andl $63, %r15d
+    movzbl 3(%r15,%r10), %ebp
+    movb %bpl, \out4
+    movq %r14, %r15
+    shrq $28, %r15
+    andl $63, %r15d
+    movzbl 3(%r15,%r10), %ebp
+    movb %bpl, \out5
+    movl %r14d, %r15d
+    shrl $22, %r15d
+    andl $63, %r15d
+    movzbl 3(%r15,%r10), %ebp
+    movb %bpl, \out6
+    shrl $16, %r14d
+    andl $63, %r14d
+    movzbl 3(%r14,%r10), %ebp
+    movb %bpl, \out7
+.endm
+
     .att_syntax
     .file	"base64_reference.c0d12b35266c3a10-cgu.0"
 .globl base64_decode, base64_encode
@@ -557,166 +602,10 @@ base64_encode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     leaq	32(%r9), %rsi
     cmpq	%rdx, %rsi
     ja	.LBB1_30
-    movq	(%rdi,%rax), %r14
-    bswapq	%r14
-    movq	%r14, %r15
-    shrq	$58, %r15
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, (%r11,%r9)
-    movq	%r14, %r15
-    shrq	$52, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 1(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$46, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 2(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$40, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 3(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$34, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 4(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$28, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 5(%r11,%r9)
-    movl	%r14d, %r15d
-    shrl	$22, %r15d
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 6(%r11,%r9)
-    shrl	$16, %r14d
-    andl	$63, %r14d
-    movzbl	3(%r14,%r10), %ebp
-    movb	%bpl, 7(%r11,%r9)
-    movq	6(%rdi,%rax), %r14
-    bswapq	%r14
-    movq	%r14, %r15
-    shrq	$58, %r15
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 8(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$52, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 9(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$46, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 10(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$40, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 11(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$34, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 12(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$28, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 13(%r11,%r9)
-    movl	%r14d, %r15d
-    shrl	$22, %r15d
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 14(%r11,%r9)
-    shrl	$16, %r14d
-    andl	$63, %r14d
-    movzbl	3(%r14,%r10), %ebp
-    movb	%bpl, 15(%r11,%r9)
-    movq	12(%rdi,%rax), %r14
-    bswapq	%r14
-    movq	%r14, %r15
-    shrq	$58, %r15
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 16(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$52, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 17(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$46, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 18(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$40, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 19(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$34, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 20(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$28, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 21(%r11,%r9)
-    movl	%r14d, %r15d
-    shrl	$22, %r15d
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 22(%r11,%r9)
-    shrl	$16, %r14d
-    andl	$63, %r14d
-    movzbl	3(%r14,%r10), %ebp
-    movb	%bpl, 23(%r11,%r9)
-    movq	18(%rdi,%rax), %r14
-    bswapq	%r14
-    movq	%r14, %r15
-    shrq	$58, %r15
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 24(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$52, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 25(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$46, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 26(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$40, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 27(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$34, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 28(%r11,%r9)
-    movq	%r14, %r15
-    shrq	$28, %r15
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 29(%r11,%r9)
-    movl	%r14d, %r15d
-    shrl	$22, %r15d
-    andl	$63, %r15d
-    movzbl	3(%r15,%r10), %ebp
-    movb	%bpl, 30(%r11,%r9)
-    shrl	$16, %r14d
-    andl	$63, %r14d
-    movzbl	3(%r14,%r10), %ebp
-    movb	%bpl, 31(%r11,%r9)
+    b64_encode6 "(%rdi,%rax)", "(%r11,%r9)", "1(%r11,%r9)", "2(%r11,%r9)", "3(%r11,%r9)", "4(%r11,%r9)", "5(%r11,%r9)", "6(%r11,%r9)", "7(%r11,%r9)"
+    b64_encode6 "6(%rdi,%rax)", "8(%r11,%r9)", "9(%r11,%r9)", "10(%r11,%r9)", "11(%r11,%r9)", "12(%r11,%r9)", "13(%r11,%r9)", "14(%r11,%r9)", "15(%r11,%r9)"
+    b64_encode6 "12(%rdi,%rax)", "16(%r11,%r9)", "17(%r11,%r9)", "18(%r11,%r9)", "19(%r11,%r9)", "20(%r11,%r9)", "21(%r11,%r9)", "22(%r11,%r9)", "23(%r11,%r9)"
+    b64_encode6 "18(%rdi,%rax)", "24(%r11,%r9)", "25(%r11,%r9)", "26(%r11,%r9)", "27(%r11,%r9)", "28(%r11,%r9)", "29(%r11,%r9)", "30(%r11,%r9)", "31(%r11,%r9)"
     addq	$24, %rax
     movq	%rsi, %r9
     cmpq	%rcx, %rax
