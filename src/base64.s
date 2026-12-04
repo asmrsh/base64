@@ -402,7 +402,7 @@ base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     movq	%r10, %rdi
     movq	%r11, %rsi
     movq	%rcx, %rdx
-    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
+    callq	.Lrust_index_slice_index_fail
 .LBB0_82:
     movzbl	67(%rcx,%rbx), %ebp
     cmpb	$-1, %bpl
@@ -419,7 +419,7 @@ base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     leaq	24(,%rax,8), %rsi
     movq	8(%rsp), %rdi
     movq	%rcx, %rdx
-    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
+    callq	.Lrust_index_slice_index_fail
 .LBB0_86:
     cmpq	$1, %rcx
     je	.LBB0_6
@@ -434,7 +434,7 @@ base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     xorl	%edi, %edi
     movq	%rsi, %rdx
     movq	%r9, %rsi
-    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
+    callq	.Lrust_index_slice_index_fail
 .LBB0_91:
     movzbl	3(%r15), %esi
     cmpq	$61, %rsi
@@ -469,7 +469,7 @@ base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     movq	%r9, %rdi
     movq	%rsi, %rdx
     movq	%r8, %rsi
-    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
+    callq	.Lrust_index_slice_index_fail
 .LBB0_100:
     movzbl	67(%rsi,%rbx), %r12d
     cmpb	$-1, %r12b
@@ -505,7 +505,7 @@ base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     je	.LBB0_7
     movl	$4, %edi
     movl	$4, %esi
-    callq	_RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check
+    callq	.Lrust_panicking_panic_bounds_check
 .Lfunc_end0:
     .size	base64_decode, .Lfunc_end0-base64_decode
     .cfi_endproc
@@ -864,35 +864,35 @@ base64_encode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     .cfi_def_cfa_offset 48
     movq	%rax, %rdi
     movq	%r8, %rdx
-    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
+    callq	.Lrust_index_slice_index_fail
 .LBB1_30:
     movq	%r9, %rdi
-    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
+    callq	.Lrust_index_slice_index_fail
 .LBB1_31:
     movq	%rax, %rdi
     movq	%r10, %rsi
     movq	%r8, %rdx
-    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
+    callq	.Lrust_index_slice_index_fail
 .LBB1_32:
     movq	%rsi, %rdi
     movq	%r9, %rsi
-    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
+    callq	.Lrust_index_slice_index_fail
 .LBB1_33:
     movq	%r9, %rdi
     movq	%rdx, %rsi
-    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
+    callq	.Lrust_index_slice_index_fail
 .LBB1_34:
     movq	%r9, %rdi
 .LBB1_35:
     movq	%rdx, %rsi
-    callq	_RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check
+    callq	.Lrust_panicking_panic_bounds_check
 .LBB1_36:
     movq	%rdi, %rsi
-    callq	_RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check
+    callq	.Lrust_panicking_panic_bounds_check
 .LBB1_37:
     movq	%rax, %rdi
     movq	%rdx, %rsi
-    callq	_RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check
+    callq	.Lrust_panicking_panic_bounds_check
 .Lfunc_end1:
     .size	base64_encode, .Lfunc_end1-base64_encode
     .cfi_endproc
@@ -900,6 +900,7 @@ base64_encode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     .section	.text.unlikely._RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt,"ax",@progbits
     .p2align	4
     .type	_RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt,@function
+.Lrust_panicking_panic_fmt:
 _RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt:
     .cfi_startproc
     #APP
@@ -916,6 +917,7 @@ _RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt:
     .section	.text.unlikely._RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail,"ax",@progbits
     .p2align	4
     .type	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail,@function
+.Lrust_index_slice_index_fail:
 _RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail:
     .cfi_startproc
     pushq	%rbp
@@ -924,7 +926,7 @@ _RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail:
     movq	%rsp, %rbp
     .cfi_def_cfa_register %rbp
 .Ltmp1:
-    callq	_RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt
+    callq	.Lrust_panicking_panic_fmt
 .Ltmp2:
 .Lfunc_end3:
     .size	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail, .Lfunc_end3-_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
@@ -932,6 +934,7 @@ _RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail:
 
     .section	.text.unlikely._RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check,"ax",@progbits
     .type	_RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check,@function
+.Lrust_panicking_panic_bounds_check:
 _RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check:
     .cfi_startproc
     pushq	%rbp
@@ -940,7 +943,7 @@ _RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check:
     movq	%rsp, %rbp
     .cfi_def_cfa_register %rbp
 .Ltmp3:
-    callq	_RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt
+    callq	.Lrust_panicking_panic_fmt
 .Ltmp4:
 .Lfunc_end4:
     .size	_RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check, .Lfunc_end4-_RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check
