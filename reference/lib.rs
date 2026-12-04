@@ -12,9 +12,8 @@ pub unsafe extern "C" fn base64_encode(
     out: *mut u8,
     capacity: usize,
 ) -> isize {
-    if !matches!(base64::encoded_len(n, true), Some(length) if length <= isize::MAX as usize) {
-        return -1;
-    }
+    // A valid slice's length is at most isize::MAX. Its padded encoded
+    // length fits usize, and encode_slice checks the destination capacity.
     let input = unsafe { slice::from_raw_parts(p, n) };
     let output = unsafe { slice::from_raw_parts_mut(out, capacity) };
     STANDARD

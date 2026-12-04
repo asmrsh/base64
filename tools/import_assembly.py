@@ -41,14 +41,22 @@ def main() -> None:
         r"\t.p2align\t\1", source, flags=re.MULTILINE,
     )
     source = re.sub(r"^\t", "    ", source, flags=re.MULTILINE)
+    source = re.sub(r"^\.Lfunc_begin[0-9]+:\n", "", source, flags=re.MULTILINE)
     # The following arithmetic instruction overwrites the flags.
     source = re.sub(
-        r"movl\t\$0, %r8d(?=\n    subq\t\$26, %rcx\n)",
-        "xorl\t%r8d, %r8d", source,
+        r"movl\t\$0, %eax(?=\n    subq\t\$26, %rcx\n)",
+        "xorl\t%eax, %eax", source,
     )
     remaining = undefined_symbols(source) - {"_GLOBAL_OFFSET_TABLE_"}
     if remaining:
         raise SystemExit(f"{package}: unresolved symbols {sorted(remaining)}")
+    api = pathlib.Path("include", package, "api.inc").read_text()
+    contracts = dict(re.findall(r"^\.extern[ \t]+(\w+)[ \t]+#[ \t]+(in: .+)$", api, re.M))
+    exports = set(re.findall(r"^[ \t]*\.globl[ \t]+(\w+)$", source, re.M))
+    if exports != contracts.keys():
+        raise SystemExit(f"{package}: API differs from exported symbols {sorted(exports ^ contracts.keys())}")
+    for symbol, contract in contracts.items():
+        source = source.replace(f"\n{symbol}:\n", f"\n{symbol}: # asmr-api: {contract}\n")
     header = (
         f"# Generated from reference/ with tools/export.sh.\n"
         "# The reference toolchain and upstream commits are recorded in README.md and Cargo.lock.\n"

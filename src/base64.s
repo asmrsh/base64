@@ -7,8 +7,7 @@
     .globl	base64_decode
     .p2align	4
     .type	base64_decode,@function
-base64_decode:
-.Lfunc_begin0:
+base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi, rdi, r8, r9, r10, r11, xmm0-xmm15 | ret: rax
     .cfi_startproc
     pushq	%rbp
     .cfi_def_cfa_offset 16
@@ -599,8 +598,7 @@ base64_decode:
     .globl	base64_encode
     .p2align	4
     .type	base64_encode,@function
-base64_encode:
-.Lfunc_begin1:
+base64_encode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi, rdi, r8, r9, r10, r11, xmm0-xmm15 | ret: rax
     .cfi_startproc
     pushq	%rbp
     .cfi_def_cfa_offset 16
@@ -617,49 +615,39 @@ base64_encode:
     .cfi_offset %r14, -32
     .cfi_offset %r15, -24
     .cfi_offset %rbp, -16
-    movabsq	$-4611686018427387907, %r9
-    leaq	2(%r9), %rax
-    movq	$-1, %r8
-    cmpq	%rax, %rsi
-    ja	.LBB1_32
     movq	%rdx, %r11
+    movq	%rsi, %r8
     movabsq	$-6148914691236517205, %rdx
     movq	%rsi, %rax
     mulq	%rdx
     shrq	%rdx
-    leaq	(,%rdx,4), %r10
-    leaq	(%rdx,%rdx,2), %r14
-    cmpq	%r9, %rsi
-    setb	%al
-    movq	%rsi, %rbx
-    subq	%r14, %rbx
-    sete	%r9b
+    leaq	(,%rdx,4), %rax
+    leaq	(%rdx,%rdx,2), %rsi
+    movq	%r8, %rbx
+    subq	%rsi, %rbx
     leaq	4(,%rdx,4), %rdx
-    cmoveq	%r10, %rdx
+    cmoveq	%rax, %rdx
+    movq	$-1, %rax
     cmpq	%rdx, %rcx
-    jb	.LBB1_32
-    orb	%al, %r9b
-    je	.LBB1_32
-    testq	%rdx, %rdx
-    js	.LBB1_32
+    jb	.LBB1_28
+    xorl	%esi, %esi
+    movq	%r8, %rcx
     xorl	%eax, %eax
-    movq	%rsi, %rcx
-    xorl	%r8d, %r8d
     subq	$26, %rcx
-    cmovbq	%rax, %rcx
-    jbe	.LBB1_9
+    cmovbq	%rsi, %rcx
+    jbe	.LBB1_6
     xorl	%r9d, %r9d
     leaq	.Lanon.a8a8874279fb80266e3c531b7a8b0447.3(%rip), %r10
-    xorl	%r8d, %r8d
+    xorl	%eax, %eax
     .p2align	4
-.LBB1_6:
-    leaq	26(%r8), %rax
-    cmpq	%rsi, %rax
-    ja	.LBB1_33
-    leaq	32(%r9), %rax
-    cmpq	%rdx, %rax
-    ja	.LBB1_34
-    movq	(%rdi,%r8), %r14
+.LBB1_3:
+    leaq	26(%rax), %rsi
+    cmpq	%r8, %rsi
+    ja	.LBB1_29
+    leaq	32(%r9), %rsi
+    cmpq	%rdx, %rsi
+    ja	.LBB1_30
+    movq	(%rdi,%rax), %r14
     bswapq	%r14
     movq	%r14, %r15
     shrq	$58, %r15
@@ -699,7 +687,7 @@ base64_encode:
     andl	$63, %r14d
     movzbl	3(%r14,%r10), %ebp
     movb	%bpl, 7(%r11,%r9)
-    movq	6(%rdi,%r8), %r14
+    movq	6(%rdi,%rax), %r14
     bswapq	%r14
     movq	%r14, %r15
     shrq	$58, %r15
@@ -739,7 +727,7 @@ base64_encode:
     andl	$63, %r14d
     movzbl	3(%r14,%r10), %ebp
     movb	%bpl, 15(%r11,%r9)
-    movq	12(%rdi,%r8), %r14
+    movq	12(%rdi,%rax), %r14
     bswapq	%r14
     movq	%r14, %r15
     shrq	$58, %r15
@@ -779,7 +767,7 @@ base64_encode:
     andl	$63, %r14d
     movzbl	3(%r14,%r10), %ebp
     movb	%bpl, 23(%r11,%r9)
-    movq	18(%rdi,%r8), %r14
+    movq	18(%rdi,%rax), %r14
     bswapq	%r14
     movq	%r14, %r15
     shrq	$58, %r15
@@ -819,30 +807,30 @@ base64_encode:
     andl	$63, %r14d
     movzbl	3(%r14,%r10), %ebp
     movb	%bpl, 31(%r11,%r9)
-    addq	$24, %r8
-    movq	%rax, %r9
-    cmpq	%rcx, %r8
-    jbe	.LBB1_6
-.LBB1_9:
-    movq	%rsi, %rcx
+    addq	$24, %rax
+    movq	%rsi, %r9
+    cmpq	%rcx, %rax
+    jbe	.LBB1_3
+.LBB1_6:
+    movq	%r8, %rcx
     subq	%rbx, %rcx
-    cmpq	%rcx, %r8
-    jae	.LBB1_20
+    cmpq	%rcx, %rax
+    jae	.LBB1_17
     leaq	.Lanon.a8a8874279fb80266e3c531b7a8b0447.3(%rip), %r14
     .p2align	4
-.LBB1_11:
-    leaq	3(%r8), %r10
-    cmpq	%rsi, %r10
-    ja	.LBB1_35
-    leaq	4(%rax), %r9
+.LBB1_8:
+    leaq	3(%rax), %r10
+    cmpq	%r8, %r10
+    ja	.LBB1_31
+    leaq	4(%rsi), %r9
     cmpq	%rdx, %r9
-    ja	.LBB1_36
-    movzbl	(%rdi,%r8), %ebp
+    ja	.LBB1_32
+    movzbl	(%rdi,%rax), %ebp
     movl	%ebp, %r15d
     shrl	$2, %r15d
     movzbl	3(%r15,%r14), %r15d
-    movb	%r15b, (%r11,%rax)
-    movzbl	1(%rdi,%r8), %r15d
+    movb	%r15b, (%r11,%rsi)
+    movzbl	1(%rdi,%rax), %r15d
     shlb	$4, %bpl
     movl	%r15d, %r12d
     shrb	$4, %r12b
@@ -850,30 +838,30 @@ base64_encode:
     movzbl	%r12b, %r12d
     andl	$63, %r12d
     movzbl	3(%r12,%r14), %ebp
-    movb	%bpl, 1(%r11,%rax)
-    movzbl	2(%rdi,%r8), %r8d
+    movb	%bpl, 1(%r11,%rsi)
+    movzbl	2(%rdi,%rax), %eax
     shlb	$2, %r15b
-    movl	%r8d, %ebp
+    movl	%eax, %ebp
     shrb	$6, %bpl
     orb	%r15b, %bpl
     movzbl	%bpl, %r15d
     andl	$63, %r15d
     movzbl	3(%r15,%r14), %ebp
-    movb	%bpl, 2(%r11,%rax)
-    andl	$63, %r8d
-    movzbl	3(%r8,%r14), %r8d
-    movb	%r8b, 3(%r11,%rax)
-    movq	%r10, %r8
-    movq	%r9, %rax
+    movb	%bpl, 2(%r11,%rsi)
+    andl	$63, %eax
+    movzbl	3(%rax,%r14), %eax
+    movb	%al, 3(%r11,%rsi)
+    movq	%r10, %rax
+    movq	%r9, %rsi
     cmpq	%rcx, %r10
-    jb	.LBB1_11
+    jb	.LBB1_8
     cmpq	$1, %rbx
-    je	.LBB1_21
-.LBB1_15:
+    je	.LBB1_18
+.LBB1_12:
     cmpq	$2, %rbx
-    jne	.LBB1_25
+    jne	.LBB1_22
     cmpq	%rdx, %r9
-    jae	.LBB1_38
+    jae	.LBB1_34
     movzbl	(%rdi,%rcx), %esi
     movl	%esi, %eax
     shrl	$2, %eax
@@ -882,7 +870,7 @@ base64_encode:
     movb	%al, (%r11,%r9)
     leaq	1(%r9), %rax
     cmpq	%rdx, %rax
-    jae	.LBB1_41
+    jae	.LBB1_37
     movzbl	1(%rdi,%rcx), %eax
     movl	%eax, %ecx
     shrb	$4, %cl
@@ -894,18 +882,18 @@ base64_encode:
     movb	%cl, 1(%r11,%r9)
     leaq	2(%r9), %rdi
     cmpq	%rdx, %rdi
-    jae	.LBB1_39
+    jae	.LBB1_35
     shlb	$2, %al
     andb	$60, %al
     movl	$3, %ecx
-    jmp	.LBB1_24
-.LBB1_20:
-    movq	%rax, %r9
+    jmp	.LBB1_21
+.LBB1_17:
+    movq	%rsi, %r9
     cmpq	$1, %rbx
-    jne	.LBB1_15
-.LBB1_21:
+    jne	.LBB1_12
+.LBB1_18:
     cmpq	%rdx, %r9
-    jae	.LBB1_38
+    jae	.LBB1_34
     movzbl	(%rdi,%rcx), %eax
     movl	%eax, %ecx
     shrl	$2, %ecx
@@ -914,38 +902,38 @@ base64_encode:
     movb	%cl, (%r11,%r9)
     leaq	1(%r9), %rdi
     cmpq	%rdx, %rdi
-    jae	.LBB1_39
+    jae	.LBB1_35
     shlb	$4, %al
     andb	$48, %al
     movl	$2, %ecx
-.LBB1_24:
+.LBB1_21:
     movzbl	%al, %eax
     leaq	.Lanon.a8a8874279fb80266e3c531b7a8b0447.3(%rip), %rsi
     movzbl	3(%rax,%rsi), %eax
     movb	%al, (%r11,%rdi)
     addq	%rcx, %r9
-.LBB1_25:
-    movq	%rdx, %rdi
-    subq	%r9, %rdi
-    jb	.LBB1_37
+    cmpq	%rdx, %r9
+    ja	.LBB1_33
+.LBB1_22:
     movl	%r9d, %eax
     negl	%eax
     andl	$3, %eax
-    je	.LBB1_31
+    je	.LBB1_27
+    movq	%rdx, %rdi
+    subq	%r9, %rdi
     leaq	-1(%rax), %rcx
     cmpq	%rcx, %rdi
-    jbe	.LBB1_40
+    jbe	.LBB1_36
     movb	$61, (%r11,%r9)
     cmpl	$1, %eax
-    je	.LBB1_31
+    je	.LBB1_27
     movb	$61, 1(%r11,%r9)
     cmpl	$2, %eax
-    je	.LBB1_31
+    je	.LBB1_27
     movb	$61, 2(%r11,%r9)
-.LBB1_31:
-    movq	%rdx, %r8
-.LBB1_32:
-    movq	%r8, %rax
+.LBB1_27:
+    movq	%rdx, %rax
+.LBB1_28:
     popq	%rbx
     .cfi_def_cfa_offset 40
     popq	%r12
@@ -957,38 +945,36 @@ base64_encode:
     popq	%rbp
     .cfi_def_cfa_offset 8
     retq
-.LBB1_33:
+.LBB1_29:
     .cfi_def_cfa_offset 48
-    movq	%r8, %rdi
-    movq	%rsi, %rdx
-    movq	%rax, %rsi
+    movq	%rax, %rdi
+    movq	%r8, %rdx
+    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
+.LBB1_30:
+    movq	%r9, %rdi
+    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
+.LBB1_31:
+    movq	%rax, %rdi
+    movq	%r10, %rsi
+    movq	%r8, %rdx
+    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
+.LBB1_32:
+    movq	%rsi, %rdi
+    movq	%r9, %rsi
+    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
+.LBB1_33:
+    movq	%r9, %rdi
+    movq	%rdx, %rsi
     callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
 .LBB1_34:
     movq	%r9, %rdi
-    movq	%rax, %rsi
-    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
 .LBB1_35:
-    movq	%r8, %rdi
-    movq	%rsi, %rdx
-    movq	%r10, %rsi
-    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
-.LBB1_36:
-    movq	%rax, %rdi
-    movq	%r9, %rsi
-    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
-.LBB1_37:
-    movq	%r9, %rdi
-    movq	%rdx, %rsi
-    callq	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail
-.LBB1_38:
-    movq	%r9, %rdi
-.LBB1_39:
     movq	%rdx, %rsi
     callq	_RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check
-.LBB1_40:
+.LBB1_36:
     movq	%rdi, %rsi
     callq	_RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check
-.LBB1_41:
+.LBB1_37:
     movq	%rax, %rdi
     movq	%rdx, %rsi
     callq	_RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check
@@ -1000,7 +986,6 @@ base64_encode:
     .p2align	4
     .type	_RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt,@function
 _RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt:
-.Lfunc_begin2:
     .cfi_startproc
     #APP
 
@@ -1017,7 +1002,6 @@ _RNvNtCs8uuN1nrGffB_4core9panicking9panic_fmt:
     .p2align	4
     .type	_RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail,@function
 _RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail:
-.Lfunc_begin3:
     .cfi_startproc
     pushq	%rbp
     .cfi_def_cfa_offset 16
@@ -1034,7 +1018,6 @@ _RNvNtNtCs8uuN1nrGffB_4core5slice5index16slice_index_fail:
     .section	.text.unlikely._RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check,"ax",@progbits
     .type	_RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check,@function
 _RNvNtCs8uuN1nrGffB_4core9panicking18panic_bounds_check:
-.Lfunc_begin4:
     .cfi_startproc
     pushq	%rbp
     .cfi_def_cfa_offset 16
