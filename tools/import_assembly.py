@@ -72,9 +72,10 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix=".import-", dir=destination.parent) as directory:
         candidate = pathlib.Path(directory) / destination.name
         candidate.write_text(header + source)
+        command = [os.environ.get("GAS_MACRO", "gas-macro"), "apply", candidate, "--net-positive"]
+        subprocess.run([*command, "--globals", "--only-rule", "globl_list"], check=True)
         subprocess.run(
-            [os.environ.get("GAS_MACRO", "gas-macro"), "apply", candidate,
-             "--local", "--comments", "--net-positive", "--only-rule", "b64_load_digit"],
+            [*command, "--local", "--comments", "--only-rule", "b64_load_digit"],
             check=True,
         )
         candidate.replace(destination)

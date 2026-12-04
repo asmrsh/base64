@@ -11,8 +11,9 @@
 
     .att_syntax
     .file	"base64_reference.c0d12b35266c3a10-cgu.0"
+.globl base64_decode, base64_encode
+
     .section	.text.base64_decode,"ax",@progbits
-    .globl	base64_decode
     .p2align	4
     .type	base64_decode,@function
 base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi, rdi, r8, r9, r10, r11, xmm0-xmm15 | ret: rax
@@ -510,7 +511,6 @@ base64_decode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     .cfi_endproc
 
     .section	.text.base64_encode,"ax",@progbits
-    .globl	base64_encode
     .p2align	4
     .type	base64_encode,@function
 base64_encode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi, rdi, r8, r9, r10, r11, xmm0-xmm15 | ret: rax
