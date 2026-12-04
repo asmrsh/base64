@@ -39,49 +39,50 @@
     je \invalid
 .endm
 
-# Encode six input bytes into eight output bytes with the alphabet in %r10.
+# Encode six input bytes at input into eight bytes at %r11 + %r9 + out.
+# Use the alphabet at 3(%r10).
 # The word load reads eight bytes. The caller checks the input and output bounds.
-.macro b64_encode6 input, out0, out1, out2, out3, out4, out5, out6, out7
+.macro b64_encode6 input, out
     movq \input, %r14
     bswapq %r14
     movq %r14, %r15
     shrq $58, %r15
     movzbl 3(%r15,%r10), %ebp
-    movb %bpl, \out0
+    movb %bpl, (\out+0)(%r11,%r9)
     movq %r14, %r15
     shrq $52, %r15
     andl $63, %r15d
     movzbl 3(%r15,%r10), %ebp
-    movb %bpl, \out1
+    movb %bpl, (\out+1)(%r11,%r9)
     movq %r14, %r15
     shrq $46, %r15
     andl $63, %r15d
     movzbl 3(%r15,%r10), %ebp
-    movb %bpl, \out2
+    movb %bpl, (\out+2)(%r11,%r9)
     movq %r14, %r15
     shrq $40, %r15
     andl $63, %r15d
     movzbl 3(%r15,%r10), %ebp
-    movb %bpl, \out3
+    movb %bpl, (\out+3)(%r11,%r9)
     movq %r14, %r15
     shrq $34, %r15
     andl $63, %r15d
     movzbl 3(%r15,%r10), %ebp
-    movb %bpl, \out4
+    movb %bpl, (\out+4)(%r11,%r9)
     movq %r14, %r15
     shrq $28, %r15
     andl $63, %r15d
     movzbl 3(%r15,%r10), %ebp
-    movb %bpl, \out5
+    movb %bpl, (\out+5)(%r11,%r9)
     movl %r14d, %r15d
     shrl $22, %r15d
     andl $63, %r15d
     movzbl 3(%r15,%r10), %ebp
-    movb %bpl, \out6
+    movb %bpl, (\out+6)(%r11,%r9)
     shrl $16, %r14d
     andl $63, %r14d
     movzbl 3(%r14,%r10), %ebp
-    movb %bpl, \out7
+    movb %bpl, (\out+7)(%r11,%r9)
 .endm
 
     .att_syntax
@@ -602,10 +603,10 @@ base64_encode: # asmr-api: in: rdi, rsi, rdx, rcx | clobber: rax, rcx, rdx, rsi,
     leaq	32(%r9), %rsi
     cmpq	%rdx, %rsi
     ja	.LBB1_30
-    b64_encode6 "(%rdi,%rax)", "(%r11,%r9)", "1(%r11,%r9)", "2(%r11,%r9)", "3(%r11,%r9)", "4(%r11,%r9)", "5(%r11,%r9)", "6(%r11,%r9)", "7(%r11,%r9)"
-    b64_encode6 "6(%rdi,%rax)", "8(%r11,%r9)", "9(%r11,%r9)", "10(%r11,%r9)", "11(%r11,%r9)", "12(%r11,%r9)", "13(%r11,%r9)", "14(%r11,%r9)", "15(%r11,%r9)"
-    b64_encode6 "12(%rdi,%rax)", "16(%r11,%r9)", "17(%r11,%r9)", "18(%r11,%r9)", "19(%r11,%r9)", "20(%r11,%r9)", "21(%r11,%r9)", "22(%r11,%r9)", "23(%r11,%r9)"
-    b64_encode6 "18(%rdi,%rax)", "24(%r11,%r9)", "25(%r11,%r9)", "26(%r11,%r9)", "27(%r11,%r9)", "28(%r11,%r9)", "29(%r11,%r9)", "30(%r11,%r9)", "31(%r11,%r9)"
+    b64_encode6 "(%rdi,%rax)", 0
+    b64_encode6 "6(%rdi,%rax)", 8
+    b64_encode6 "12(%rdi,%rax)", 16
+    b64_encode6 "18(%rdi,%rax)", 24
     addq	$24, %rax
     movq	%rsi, %r9
     cmpq	%rcx, %rax
